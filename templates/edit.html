@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Information</title>
+
+  {%load static%}
+
+  <link rel="stylesheet" href="{%static 'assets/vendor/bootstrap/css/bootstrap.min.css'%}">
+<script src="{%static 'assets/vendor/bootstrap/js/bootstrap.min.js'%}"></script>
+
+
+</head>
+<body>
+
+  <h1 class="text-center">Edit Information</h1>
+  <p>
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto, quibusdam recusandae reiciendis ipsam quaerat modi rerum soluta quas quidem. Quis perspiciatis est architecto atque doloribus consequuntur numquam possimus, blanditiis natus.
+    Eum excepturi eius, laboriosam laudantium velit corrupti odit tenetur similique animi magni recusandae, quasi iusto perspiciatis saepe! Eius fugiat, totam corrupti quibusdam officiis, cupiditate autem doloribus ut quos odit voluptatem?
+    Maxime ex aliquam sequi reprehenderit, earum dolores. Minima numquam veritatis aut! Dignissimos eligendi cumque est illo, asperiores earum dolores delectus aliquam assumenda adipisci necessitatibus ipsa tempore, nisi, quis voluptatibus amet.
+  </p>
+<!--form-->
+          <div class="col-lg-7">
+            <form  method="post" >
+              {% csrf_token %}
+              <div class="row gy-4">
+
+                <div class="col-md-6">
+                  <label for="name-field" class="pb-2">Your Name</label>
+                  <input type="text" value="{{editContact.name}}" name="name" id="name-field" class="form-control" required="">
+                </div>
+
+                <div class="col-md-6">
+                  <label for="email-field" class="pb-2">Your Email</label>
+                  <input type="email" value="{{editContact.email}}" class="form-control" name="email" id="email-field" required="">
+                </div>
+
+                <div class="col-md-12">
+                  <label for="subject-field" class="pb-2">Subject</label>
+                  <input type="text" value="{{editContact.subject}}" class="form-control" name="subject" id="subject-field" required="">
+                </div>
+
+                <div class="col-md-12">
+                  <label for="message-field" class="pb-2">Message</label>
+                  <textarea class="form-control" name="message" rows="10" id="message-field" required="">{{editContact.message}}</textarea>
+                </div>
+
+                <div class="col-md-12 text-center">
+                  <div class="loading">Loading</div>
+                  <div class="error-message"></div>
+                  <div class="sent-message">Your message has been sent. Thank you!</div>
+
+                  <button type="submit">Send Message</button>
+                </div>
+
+              </div>
+            </form>
+          </div><!-- End Contact Form -->
+
+
+
+
+
+</body>
+</html>
