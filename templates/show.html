@@ -1,64 +1,143 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>All Contacts</title>
+
+  <link rel="stylesheet" href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}">
+
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --muted: #6b6b6b;
+      --accent: #b5763c;
+      --border: #e5e2dd;
+      --bg: #faf9f7;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      padding: 3rem 1.5rem;
+    }
+
+    .page-header {
+      max-width: 760px;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .contacts-card {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    table {
+      margin-bottom: 0;
+    }
+
+    thead th {
+      background: #f4f2ef;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1rem;
+    }
+
+    tbody td {
+      padding: 0.9rem 1rem;
+      vertical-align: middle;
+      border-color: var(--border);
+      font-size: 0.9rem;
+    }
+
+    tbody tr:hover {
+      background: #faf7f3;
+    }
+
+    td.message-cell {
+      max-width: 260px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--muted);
+    }
+
+    .btn-warning, .btn-danger {
+      font-size: 0.8rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
-    {%load static%}
 
-<link rel="stylesheet" href="{%static 'assets/vendor/bootstrap/css/bootstrap.min.css'%}">
-<script src="{%static 'assets/vendor/bootstrap/js/bootstrap.min.js'%}"></script>
+  <div class="page-header">
+    <h1>All Contacts</h1>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia saepe temporibus error ratione natus nam earum rerum quas inventore exercitationem tenetur iure aliquid quibusdam, harum, ducimus velit id magni ex!</p>
+  </div>
 
-    <h1 class="text-center"> All contacts</h1>
-    <p> Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia saepe temporibus error ratione natus nam earum rerum quas inventore exercitationem tenetur iure aliquid quibusdam, harum, ducimus velit id magni ex!
-    Necessitatibus iure hic facere saepe asperiores earum mollitia pariatur tempora ipsam quas laborum deleniti, eligendi, architecto consequatur. Et facilis obcaecati dolorum odit quisquam, incidunt atque delectus. Voluptatem facere veritatis ea?</p>
+  <div class="contacts-card">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Subject</th>
+          <th>Message</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for contact in all %}
+        <tr>
+          <td>{{ contact.name }}</td>
+          <td>{{ contact.email }}</td>
+          <td>{{ contact.subject }}</td>
+          <td class="message-cell">{{ contact.message }}</td>
+          <td>
+            <a href="/edit/{{ contact.id }}" class="btn btn-warning">Edit</a>
+            <a href="/delete/{{ contact.id }}" class="btn btn-danger">Delete</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="empty-state">No contacts yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 
-
-   <table class="table">
-
-    <tr>
-      <th>Name</th>
-      <th>Email</th>
-      <th>Subject</th>
-      <th>Message</th>
-      <th>Action</th>
-    
-    </tr>
-
-    {%for contact in all%}
-    <tr>
-      <td>{{ contact.name }}</td>
-      <td>{{ contact.email }}</td>
-      <td>{{ contact.subject }}</td>
-      <td>{{ contact.message }}</td>
-      <td>
-        <a href="/edit/{{ contact.id }}" class="btn btn-warning">Edit</a>
-        <a href="/delete/{{ contact.id}}"class="btn btn-danger">Delete</a>
-      </td>
-
-
-    </tr>
-
-    {% endfor %}
-
-   </table>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.min.js' %}"></script>
 </body>
 </html>
