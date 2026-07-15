@@ -38,5 +38,9 @@ urlpatterns = [
 
     path('delete/<int:id>', views.delete, name='delete'),
 
-    path('edit/<int:id>', views.edit, name='edit')
+    path('edit/<int:id>', views.edit, name='edit'),
+
+    # Mpesa urls
+    path('payment/', views.payment, name='payment'),
+    path('callback/', views.callback, name='callback'),
 ]
